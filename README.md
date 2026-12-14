@@ -4,11 +4,20 @@
 
 ![The lunar horizon, Earth and Yashwanth H M](public/earthrise.jpg)
 
-I design and build AI products that take action. This portfolio features Mars, Contextline, Canopy CRM and Sevapali.
+I build AI agents that work across browser tabs and tools that search documents by voice. [View my résumé](https://yashwanth-hm.vercel.app/Yashwanth-HM-Resume.pdf).
+
+## Project previews
+
+Hover, tap or focus any title to select a project. The arrow keys move between titles.
+
+- [Mars](https://github.com/Yashwanth-H-M/Mars-Fully-Agentic-Browser) compares rotation times from two NASA pages. [Watch the 20-second browser recording](https://yashwanth-hm.vercel.app/mars-comparison.mp4). The clip preserves the actions and answer with idle waits shortened. A separate still shows a sample prompt.
+- [Contextline](https://github.com/Yashwanth-H-M/Contextline-Multilingual-Voice-RAG) includes a small keyword search over [three test passages](https://github.com/Yashwanth-H-M/Contextline-Multilingual-Voice-RAG/blob/main/tests/fixtures/mini_msmarco_xi.jsonl). Voice input requires browser support and permission. The browser’s speech service may process audio remotely. The portfolio receives no audio. The published retrieval benchmark measures the separate full project.
+- [Canopy CRM](https://github.com/Yashwanth-H-M/Canopy-CRM) shows the dashboard rendered with Green Valley Nursery demo records. I worked on the frontend in a team of four, contributing to the dashboard and client-side request deduplication.
+- [Sevapali](https://github.com/Yashwanth-H-M/sevapali) walks through the actual booking interface with local example data. The token is illustrative. No appointment is sent.
 
 ## Inside the scene
 
-A meteoroid strikes the Moon as Earth clears the horizon. Six agents form from the debris and assemble the page. The camera pulls back and returns to the crater. After landing, the browser handles scrolling in either direction.
+On a first visit, the 4.7-second opening follows a meteoroid impact as Earth clears the horizon. Six agents form from the debris and assemble the name. Returning visitors and readers who start interacting during loading go straight to the portfolio. Replay intro repeats the short opening. Full tour follows the agents through every section, pulls back to both planets and returns to the crater. The tour follows the scrolling camera path. At Contact, drag or tap either planet or use the keyboard controls to rotate it.
 
 The scene combines WebGL 2, a custom perspective camera, hand-drawn vector lettering, canvas particles and optional Web Audio. Press Escape or use Skip intro to go straight to the portfolio. Replay runs it again. Reduced motion opens the page directly.
 

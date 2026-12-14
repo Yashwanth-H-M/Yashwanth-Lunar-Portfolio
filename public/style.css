@@ -37,16 +37,10 @@ h1{position:relative;width:min(74.5vw,145svh,1540px);font-weight:400;font-size:9
 .cta svg{width:19px!important}
 .bypass{position:fixed;top:-160px;left:3vw;z-index:9;padding:12px;background:#070910}
 .bypass:focus{top:12px}
-.loading,.tour{overflow:hidden}
-.loading main,.loading header,.loading .cosmos,.loading .transport,.tour header,.tour #replay{visibility:hidden}
+.tour{overflow:hidden}
+.tour header{visibility:hidden}
 .tour #skip{display:inline-flex}
 nav [aria-current="location"]{color:var(--rim)}
-.prelude{display:none}
-.loading .prelude{position:fixed;inset:0;display:grid;gap:22px;justify-items:center;align-content:center;opacity:0;animation:appear .45s .48s forwards;font-size:14px;color:#bec2c9}
-.loading .prelude:before{content:'';width:60px;height:60px;border-radius:50%;box-shadow:inset 3px 1.5px 0 #eddbc6;transform:rotate(-32deg);animation:orbiting 4s ease-in-out infinite alternate}
-@keyframes appear{to{opacity:1}}
-@keyframes orbiting{to{transform:rotate(125deg);box-shadow:inset 1px 1px 0 #eddbc6}}
-@media(prefers-reduced-motion:reduce){.loading .prelude{animation:none}.loading .prelude:before{animation:none}}
 .tour main{pointer-events:none}
 .tour .lead{will-change:transform}
 @media(max-width:740px){

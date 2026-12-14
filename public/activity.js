@@ -69,6 +69,25 @@
           cell.style.gridArea=(dt.getUTCDay()+1)+' / '+(week+1);
           days.append(cell);cells.push(cell);
         }
+        // One point per active week, using its busiest day. Leave longer
+        // gaps blank so quiet periods remain visible.
+        const svg='http://www.w3.org/2000/svg';
+        const traces=document.createElementNS(svg,'svg');
+        traces.setAttribute('viewBox','0 0 '+(end-start)+' 7');
+        traces.setAttribute('preserveAspectRatio','none');
+        traces.classList.add('traces');
+        const path=document.createElementNS(svg,'path');
+        let lastWeek=-99,d='';
+        for(let x=start;x<end;x++){
+          const bucket=active.filter(i=>Math.floor((offset+i)/7)===x);
+          if(!bucket.length)continue;
+          const i=bucket.reduce((a,b)=>counts[b]>counts[a]?b:a);
+          d+=(x-lastWeek<=3?'L':'M')+(x-start+.5)+' '+(date(i).getUTCDay()+.5)+' ';
+          lastWeek=x;
+        }
+        path.setAttribute('d',d);path.setAttribute('fill','none');
+        path.setAttribute('stroke','#f6be8869');path.setAttribute('stroke-width','.058');
+        traces.append(path);days.append(traces);
         graph.append(row);
       }
       choose(current);

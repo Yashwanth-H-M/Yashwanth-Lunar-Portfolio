@@ -172,13 +172,14 @@ function build(c,team) {
     el.style.transform='translate('+dx+'px,'+dy+'px) rotate('+((g%2?1:-1)*13*(1-k))+'deg) scale('+(.22+.78*k)+')';
     el.style.color=k<.76?'#ffca90':'';
   }
-  for(const [selector,at] of [['.mission',4.33],['.cta',4.55]]){
+  for(const [selector,at] of [['.mission',4.33],['.hero-actions',4.55]]){
     const e=document.querySelector(selector),a=ease(at,at+.41,t);
     e.style.opacity=a;e.style.transform='translateY('+(1-a)*16+'px)';
   }
 }
 function motion(c,assembling){
   ctx.clearRect(0,0,c.w,c.h);
+  if(!assembling&&c.crewFade>=.999)return;
   light(c);
   const team=Array.from({length:6},(_,i)=>agent(c,i,c.time));
   ejecta(c,team);

@@ -13,6 +13,9 @@ function survey(w,h){
   stops=itinerary.map(e=>[e.offsetTop,e.offsetHeight]);
   marks=stops.map(([y])=>y);
   marks[3]=min(marks[3],max(marks[2]+1,document.documentElement.scrollHeight-h));
+  if(!document.documentElement.classList.contains('tour')&&marks[3]>0){
+    route=[0,...marks.map(top=>sat(top/marks[3]))];
+  }
   jobs=Array.from({length:6},()=>[]);
   for(const job of tasks){
     const box=job.el.getBoundingClientRect();
@@ -23,7 +26,7 @@ function survey(w,h){
 function pageTour(w,h,t){
   const k=ease(4.85,5.87,t),exit=ease(9.27,10.23,t),back=ease(11.81,12.55,t);
   const mobile=w/h<.93;
-  const shrink=max(.61,min(mobile?.78:.92,h/(stops[0][1]*1.01)));
+  const shrink=max(.61,min(mobile? .78:.92,h/(stops[0][1]*1.01)));
   const scale=mix(1,shrink,k)*(1-.59*exit);
   const align=([y,n])=>y+n*.5-h/(2*scale);
   const [work,activity,about,footer]=stops.map(align);
@@ -68,96 +71,121 @@ function crewTask(c,g,t,idle){
   let world=c.at(p[0],p[1],.92);
   return lerp(idle,world,ease(4.86+.042*g,5.28+.04*g,t)*(1-ease(9.24,9.78,t)));
 }
-// Distances are measured from the top of each actual chapter, including on
-// phones where the project list is taller than the screen. No scroll ownership.
+// Map native document travel to one camera path. A section boundary changes
+// the active navigation link, never the camera speed or direction.
 function scrollPosition(){
-  const from=[0,...marks],phases=[0,1,1.5,2,3];
-  for(let i=0;i<from.length-1;i++){
-    if(scrollY<=from[i+1])return mix(phases[i],phases[i+1],sat((scrollY-from[i])/max(1,from[i+1]-from[i])));
-  }
-  return 3;
+  return 3*sat(scrollY/max(1,marks[3]));
 }
-function readingOrbit(w,h,t,progress,motion){
-  const phone=w<=740&&h>w;
-  const ratio=w/h;
-  const s=motion?progress:(progress>=1.25&&progress<1.75?1.5:Math.round(progress));
-  const drift=motion ? .007*sin(.119*(t-12.55)) : 0;
-  const leave=ease(.0,.93,s),rise=ease(.08,1.11,s);
-  const pass=ease(.90,2.1,s),pair=ease(1.96,3,s);
-  // Key the radius in screen space. Solving the perspective projection for
-  // distance keeps the near and distant legs of the dolly equally readable.
-  const near=1.95/sqrt(1.77**2-1);
-  const wide=phone?min(.15*ratio,.095):min(.15,.149*ratio);
-  const radius=near*pow(wide/near,ease(0,3,s));
-  const distance=sqrt(1+(1.95/radius)**2);
-  const arc=phone?sin(Math.PI*pass):0;
-  const mx=phone?(.76+.10*pass-.595*pair+.17*arc):(.895-.047*pass-(.258-.094*(1-ease(.82,1.34,ratio)))*pair);
-  const rim=phone?(.60+.035*pass-(.25+2*wide)*pair+.175*arc):(.56+.058*pass+.022*pair);
-  const orbit={
-    far:(distance-1.77)/(10.75-1.77),
-    weight:leave,x:mx,y:rim+radius,
-    dx:drift,dy:drift*.65,
-    bank:drift*.4+.084*leave-.176*pass-.112*pair,
-    yaw:drift+.36*leave+.54*pass+.39*pair,
-    crewFade:ease(.75,2.16,s)
+function readingOrbit(w,h,t,progress,motion,film=false){
+  const phone=w<=740&&h>w, ratio=w/h;
+  const extent=max(1,marks[3]);
+  let u=sat(progress/3);
+  if(!motion&&!film){
+    const y=u*extent+.35*h;
+    const i=marks.findLastIndex(top=>top<=y);
+    u=i<0?0:sat(marks[i]/extent);
+  }
+  const drift=motion&&!film? .0028*sin(.105*t)*ease(5.55,9,t):0;
+  const travel=.45*u+.55*smooth(u);
+  const departure=ease(0,route[1],u);
+  const radius0=1.95/sqrt(1.77**2-1);
+  const radius=radius0*pow((phone?ratio*1.29:.96)/radius0,travel);
+  const dist=sqrt(1+(1.95/radius)**2);
+  // The foreground limb clears the text through the middle of the page,
+  // then frames the same Earth at Contact. The Moon keeps receding throughout.
+  const rim=phone? .60+.146*sin(Math.PI*u)-.344*pow(u,3.7):
+    .55+.203*sin(Math.PI*u)-.052*u*u;
+  const path={
+    far:(dist-1.77)/(10.75-1.77),
+    weight:departure,x:phone? .84+.22*travel:.904+.124*travel,y:rim+radius,
+    dx:drift,dy:drift*.65,bank:drift*.28-.135*travel,
+    yaw:drift+.86*travel,crewFade:ease(.08,.43,u)
   };
-  if(s>.045){
-    orbit.earth=c=>{
-      // Earth stays on the far side of the Moon. The depth buffer makes the
-      // limb rise out of the terrain on descent and set behind it on ascent.
-      const er=phone?min(.143,ratio*(.147+.007*pass+.086*pair+.015*sin(Math.PI*pass))):
-        min(.161+.021*pass+.084*pair,ratio*(.109+.013*pass+.054*pair));
-      const ex=phone ? .756-.014*pass-.046*pair+.043*sin(Math.PI*pass):.866-.025*pass-.058*pair;
-      const ey=phone?max(.173+.006*pass+.068*pair,78/h+er):.312+.044*pass+.064*pair;
-      const px=mix(c.cx,w*ex,rise)+drift*.38*h;
-      const py=mix(c.cy-.56*radius*h,ey*h,rise)-(phone ? .005 : .041)*h*sin(Math.PI*pass)+drift*.42*h;
+  if(film||u>0){
+    path.earth=c=>{
+      // Grow the visible radius continuously. Solve for actual perspective
+      // depth so the Moon can still occult Earth in either scroll direction.
+      const approach=pow(u,1.55);
+      const er=phone?min(.145,ratio*(.081+.072*u+.107*u*u*u)):
+        min(.085+.181*approach,ratio*(.064+.112*approach));
+      const ex=phone? .821-.151*travel:.924-.154*travel;
+      const ey=phone?max(.091,68/h)+er:.285+.095*u*u;
+      const reveal=film?ease(.65,3.26,t):departure;
+      const px=w*mix(phone? .812:.84,ex,departure)+drift*.26*h;
+      // The impact kick changes the viewing distance, including before liftoff.
+      const limb=c.cy-sqrt(max(0,(c.f*h)**2/(c.dist*c.dist-1)-(px-c.cx)**2));
+      const targetY=film?mix(phone?max(.19,70/h+er):.18,ey,departure):ey;
+      const py=mix(limb+1.09*er*h,targetY*h,reveal)+drift*.3*h;
       const depth=3.67*sqrt(1+(c.f/er)**2);
-      return {p:c.at(px,py,c.dist-depth),rot:turn(-.49+.52*pass+.87*pair+(motion ? .012*t : 0),.03-.16*pair,-.26+.19*pass)};
+      return {p:c.at(px,py,c.dist-depth),
+        rot:turn(-.52+1.42*travel+(motion? .009*t:0),.03-.16*travel,-.26+.19*travel)};
     };
   }
-  return orbit;
+  return path;
+}
+
+let route=[0,.25,.52,.76,1];
+// The tour visits the same physical camera positions as ordinary scrolling.
+// Cubic tangents carry velocity through each section instead of stopping there.
+function filmProgress(time){
+  const key=[4.35,5.96,7.18,8.24,9.19];
+  if(time<=key[0])return 0;
+  if(time>=key[4])return 1;
+  const i=key.findIndex(at=>at>time)-1,d=key[i+1]-key[i];
+  function tangent(k){
+    if(!k||k===4)return 0;
+    const a=(route[k]-route[k-1])/(key[k]-key[k-1]);
+    const b=(route[k+1]-route[k])/(key[k+1]-key[k]);
+    return 2*a*b/max(.00001,a+b);
+  }
+  const x=(time-key[i])/d;
+  return mix(route[i],route[i+1],smooth(x))+x*(1-x)*d*((1-x)*tangent(i)-x*tangent(i+1));
 }
 function orbit(w,h,t,page,motion=true,progress=scrollPosition()){
   if(!page)return readingOrbit(w,h,t,progress,motion);
-  // The impact lifts the camera above the near rim. Keep the same planet
-  // in frame as the crew works, then cross behind the near Moon on return.
-  const phone=w/h<.93,ratio=w/h;
-  const rise=ease(.91,3.39,t),flight=ease(4.62,9.74,t);
-  const swing=ease(8.75,10.31,t),dive=ease(10.48,11.55,t);
+  const phone=w/h<.93,swing=ease(9.21,10.37,t),dive=ease(10.48,11.55,t);
   const settle=ease(11.35,12.55,t);
   const bank=ease(10.65,11.17,t)*(1-ease(11.43,12.55,t));
-  const path=readingOrbit(w,h,t,flight*2.56,true);
-  const far=mix(max(0,path.far),1,swing)*(1-dive);
-  const radius=1.95/sqrt(pow(mix(1.77,10.75,far),2)-1);
-  const firstRadius=1.95/sqrt(pow(mix(1.77,10.75,path.far),2)-1);
-  const px=mix(path.x,phone?.42:.287,swing);
-  const py=mix(path.y-firstRadius,phone?.535:.393,swing);
+  const path=readingOrbit(w,h,t,filmProgress(t)*3,true,true);
+  const radiusAt=distance=>1.95/sqrt(distance**2-1);
+  const firstRadius=radiusAt(mix(1.77,10.75,path.far));
+  const radius=mix(mix(firstRadius,radiusAt(10.75),swing),radiusAt(1.77),dive);
+  const far=(sqrt(1+(1.95/radius)**2)-1.77)/(10.75-1.77);
+  const px=mix(path.x,phone? .42:.287,swing);
+  const py=mix(path.y-firstRadius,phone? .535:.393,swing);
   const weight=mix(path.weight,1,swing)*(1-settle);
   const config={far,weight,
     x:mix(px,.49,dive),y:mix(py,.59,dive)+radius,
     yaw:(mix(path.yaw,.55,swing)+.17*bank)*(1-settle),
-    bank:(mix(path.bank,-.175,swing)+.347*bank)*(1-settle),
-    dx:path.dx*flight*(1-swing),dy:path.dy*flight*(1-swing)};
-  if(t>.90&&t<12.35){
+    bank:(mix(path.bank,-.175,swing)+.347*bank)*(1-settle),dx:0,dy:0};
+  if(t>.64&&t<12.35){
     config.earth=c=>{
+      const source=path.earth(c);
+      if(t<=9.21)return source;
       const crossing=ease(10.45,11.02,t);
       const returnRise=ease(10.98,11.61,t),out=ease(11.60,12.24,t);
-      const angle=sin(Math.PI*flight);
-      // Work in projected radii so the apparent change in size describes
-      // a continuous approach on a widescreen monitor or a portrait phone.
-      const er=phone?ratio*(.132+.042*flight-.016*angle):
-        min(.097+.112*flight,.094*ratio+.041*flight);
-      const depth=mix(3.67*sqrt(1+(c.f/er)**2),phone?47:22.8,swing)+returnRise*7;
-      const ex=phone?.67+.091*flight+.058*angle:.735+.128*ease(4.49,5.88,t)+.022*angle-.056*flight;
-      const ey=phone?max(.17+.027*flight,72/h+er):.172+.194*flight-.017*angle;
-      const x=mix(ex,phone?.58:.718,swing),y=mix(ey,phone?.247:.421,swing);
-      let u=mix(w*(phone?.79:.844),w*x,rise);
-      const limb=c.cy-sqrt(max(0,(c.f*h)**2/(c.dist**2-1)-(u-c.cx)**2));
-      let v=mix(limb+er*h*1.045,y*h,rise);
-      u=mix(u,w*(.48+.104*returnRise),crossing)+w*out*.56;
-      v=mix(v,h*(.951-.643*returnRise),crossing)-h*out*.67;
-      return {p:c.at(u,v,c.dist-depth),rot:turn(-.86+.089*(t-1.51),.04-.1*flight,-.26+.095*returnRise)};
+      const [x,y]=c.p(source.p);
+      const depth=mix(c.dist-source.p[2],phone?47:22.8,swing)+returnRise*7;
+      const u=mix(mix(x,w*(phone? .58:.718),swing),w*(.48+.104*returnRise),crossing)+w*out*.56;
+      const v=mix(mix(y,h*(phone? .247:.421),swing),h*(.951-.643*returnRise),crossing)-h*out*.67;
+      return {p:c.at(u,v,c.dist-depth),rot:source.rot};
     };
   }
   return config;
+}
+function openingOrbit(w,h,t){
+  // A shorter arc from the impact to the name. The moon occludes Earth
+  // at the end, leaving the full flight available on explicit replay.
+  const hold=orbit(w,h,min(t,4.35),{},true,0);
+  const settle=ease(4.02,5.53,t);
+  const original=hold.earth;
+  if(original)hold.earth=c=>{
+    const e=original(c);
+    const [x,y]=c.p(e.p);
+    const dx=mix(x,w*.91,settle);
+    const rim=c.cy-sqrt(max(0,(c.f*h)**2/(c.dist**2-1)-(dx-c.cx)**2));
+    e.p=c.at(dx,mix(y,rim+h*.18,settle),e.p[2]);
+    return e;
+  };
+  return hold;
 }

@@ -137,7 +137,7 @@ window.makeOrrery = async function makeOrrery(node) {
     gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint32Array(ix),gl.STATIC_DRAW);
     return [vao,ix.length];
   }
-  const dense=geometry(448,224), regular=geometry(160,80);
+  const dense=geometry(448,224), reading=geometry(248,124), regular=geometry(160,80);
   function texture(img) {
     const tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);
     gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);
@@ -160,14 +160,55 @@ window.makeOrrery = async function makeOrrery(node) {
     const bitmaps=await Promise.all(regions.map(rect=>createImageBitmap(atlas,...rect)));
     maps=bitmaps.map(bitmap=>{const map=texture(bitmap);bitmap.close();return map});
     node.dataset.detail='initial';
+    const frameCapture=new URLSearchParams(location.search).has('frame');
+    const compact=!frameCapture&&(Math.min(innerWidth,innerHeight)<=740 ||
+      ['slow-2g','2g','3g'].includes(navigator.connection?.effectiveType));
+    // Leave the GPU to the impact and the agents. Swap a single material
+    // between frames only once the reader has landed or skipped the film.
+    let quietAt=0;
+    const postpone=()=>{quietAt=performance.now()+300};
+    addEventListener('scroll',postpone,{passive:true});
+    addEventListener('wheel',postpone,{passive:true});
+    addEventListener('pointerdown',postpone,{passive:true});
+    const settle=async()=>{
+      if(frameCapture)return;
+      do{
+        await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)));
+        await new Promise(done=>window.requestIdleCallback?
+          requestIdleCallback(done,{timeout:380}):setTimeout(done,30));
+       }while(document.documentElement.classList.contains('tour')||document.hidden||performance.now()<quietAt);
+    };
+    const replace=(i,image)=>{
+      const next=texture(image),old=maps[i];maps[i]=next;gl.deleteTexture(old);
+    };
     const enhance=async()=>{
-      if(navigator.connection?.saveData)return;
-      const results=await Promise.allSettled(names.map(async(name,i)=>{
-        const original=await source(name);
-        if(gl.isContextLost())return;
-        const old=maps[i];maps[i]=texture(original);gl.deleteTexture(old);
-      }));
-      node.dataset.detail=results.every(r=>r.status==='fulfilled')?'full':'mixed';
+      if(navigator.connection?.saveData){node.dataset.detail='compact';return}
+      await settle();
+      if(gl.isContextLost())return;
+      let state=compact?'mobile':'full';
+      if(compact){
+        // The atlas already resolves more detail than a phone needs for
+        // the small Earth and fragments. Only the near lunar terrain grows.
+        try{
+          const pair=await source('lunar-mobile');
+          for(let i=0;i<2;i++){
+            const map=await createImageBitmap(pair,0,1024*i,2048,1024);
+            await settle();
+            if(!gl.isContextLost())replace(i,map);
+            map.close();
+          }
+        }catch{state='initial'}
+      }else{
+        for(const i of [1,0,4,5,2,3]){
+          try{
+            const original=await source(names[i]);
+            await settle();
+            if(gl.isContextLost())return;
+            replace(i,original);
+          }catch{state='mixed'}
+        }
+      }
+      node.dataset.detail=state;
       node.dispatchEvent(new Event('detailready'));
     };
     // High resolution is progressive and never delays the document load event.
@@ -186,7 +227,7 @@ window.makeOrrery = async function makeOrrery(node) {
     }
     gl.uniform1i(u.body,index);gl.uniform3fv(u.offset,pos);gl.uniform3fv(u.scale,scale);
     gl.uniformMatrix3fv(u.rot,false,rot);gl.uniform1f(u.displace,displace);
-    const [vao,count]=detail?dense:regular;gl.bindVertexArray(vao);
+    const [vao,count]=detail===2?reading:detail?dense:regular;gl.bindVertexArray(vao);
     gl.drawElements(gl.TRIANGLES,count,gl.UNSIGNED_INT,0);
   }
   return c=>{
@@ -196,7 +237,7 @@ window.makeOrrery = async function makeOrrery(node) {
     gl.uniform1f(u.aspect,c.w/c.h);gl.uniform1f(u.age,c.age);
     gl.uniform1f(u.clockTime,c.time);gl.uniform1f(u.approach,c.heat);
     gl.uniform3fv(u.strike,c.hit);
-    model(0,[0,0,0],[1,1,1],c.spin,c.dist<3,.038);
+    model(0,[0,0,0],[1,1,1],c.spin,c.browsing?2:c.dist<3,.038);
     if(c.rock)model(1,c.rock.p,c.rock.size,c.rock.rot,true,.73);
     if(c.earth){
       // Correct off-axis perspective at the planet's centre, preserving world depth

@@ -7,4 +7,5 @@ Thumbs.db
 node_modules/
 *.zip
 *.mp4
+!/public/mars-comparison.mp4
 *.log
