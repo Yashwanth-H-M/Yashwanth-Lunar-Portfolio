@@ -138,14 +138,46 @@ window.makeOrrery = async function makeOrrery(node) {
     return [vao,ix.length];
   }
   const dense=geometry(448,224), regular=geometry(160,80);
-  async function texture(name) {
-    const img=new Image();img.src=name+'.webp';await img.decode();
+  function texture(img) {
     const tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);
     gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
     gl.generateMipmap(gl.TEXTURE_2D);return tex;
   }
-  const maps=await Promise.all(['selenite','maria','basalt','veins','clouds','terra'].map(texture));
+  const names=['selenite','maria','basalt','veins','clouds','terra'];
+  const source=async name=>{
+    const img=new Image();
+    img.decoding='async';img.src=name+'.webp';await img.decode();
+    return img;
+  };
+  // Start with one compact texture atlas. Each rectangle is a smaller
+  // version of a production map, with the same UV and displacement data.
+  let maps;
+  try{
+    const atlas=await source('first-pass');
+    const regions=[[0,0,1536,768],[0,768,1536,768],[0,1536,768,384],
+                   [768,1536,768,384],[0,1920,768,384],[768,1920,768,384]];
+    const bitmaps=await Promise.all(regions.map(rect=>createImageBitmap(atlas,...rect)));
+    maps=bitmaps.map(bitmap=>{const map=texture(bitmap);bitmap.close();return map});
+    node.dataset.detail='initial';
+    const enhance=async()=>{
+      if(navigator.connection?.saveData)return;
+      const results=await Promise.allSettled(names.map(async(name,i)=>{
+        const original=await source(name);
+        if(gl.isContextLost())return;
+        const old=maps[i];maps[i]=texture(original);gl.deleteTexture(old);
+      }));
+      node.dataset.detail=results.every(r=>r.status==='fulfilled')?'full':'mixed';
+      node.dispatchEvent(new Event('detailready'));
+    };
+    // High resolution is progressive and never delays the document load event.
+    if(document.readyState==='complete')setTimeout(enhance,40);
+    else addEventListener('load',()=>setTimeout(enhance,40),{once:true});
+  }catch{
+    // Browsers without ImageBitmap can still run the full scene.
+    maps=await Promise.all(names.map(async name=>texture(await source(name))));
+    node.dataset.detail='full';
+  }
   gl.enable(gl.DEPTH_TEST);gl.enable(gl.CULL_FACE);
   function model(index,pos,scale,rot,detail,displace){
     for(let i=0;i<2;i++){

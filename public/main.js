@@ -112,6 +112,9 @@
     else{if(paused)epoch+=performance.now()-paused;paused=0;previous=performance.now();raf=requestAnimationFrame(tick)}
   });
   preference.onchange=()=>{if(!ready)return;cancelAnimationFrame(raf);finish();if(!preference.matches)raf=requestAnimationFrame(tick)};
+  byId('planets').addEventListener('detailready',()=>{
+    if(ready&&!active&&preference.matches)render(restTime);
+  });
   byId('planets').addEventListener('webglcontextlost',()=>fail('context lost'));
   size();
   const watchdog=setTimeout(()=>{if(!ready)fail('Texture timeout')},14000);
