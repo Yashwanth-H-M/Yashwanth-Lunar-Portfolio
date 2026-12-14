@@ -1,0 +1,10 @@
+.vercel/
+.env*
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+node_modules/
+*.zip
+*.mp4
+*.log

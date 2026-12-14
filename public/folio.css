@@ -1,0 +1,105 @@
+[hidden]{display:none!important}
+.loading .transport{visibility:visible}
+.loading #skip{display:inline-flex}
+html:not(.loading) body:not(.rendered) .cosmos{background:#030407 url(poster.webp) center/cover no-repeat}
+html:not(.loading) body:not(.rendered) .cosmos>*{visibility:hidden}
+@media(max-width:740px){html:not(.loading) body:not(.rendered) .cosmos{background-image:url(poster-phone.webp)}}
+:root{scroll-padding-top:0}
+main a:focus-visible,main button:focus-visible,summary:focus-visible{scroll-margin-block:105px}
+.chapter .metric,.chapter article p{filter:drop-shadow(0 0 5px #07090e)}
+@supports (backdrop-filter:blur(1px)){.folio article p,.folio article .metric{isolation:isolate;position:relative}.folio article p::before{content:'';position:absolute;inset:-1.2em max(-2em,-5.5vw);z-index:-1;pointer-events:none;background:radial-gradient(ellipse,#05070c90 0,#05070c70 45%,transparent 72%)}}
+#sound[aria-pressed=true] .mute{display:none}
+#sound[aria-pressed=true]{color:var(--rim)}
+main{transform-origin:50% 0}
+header a,.transport button,.chapter a,#replay{filter:drop-shadow(0 2px 8px #010309)}
+.chapter{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:clamp(92px,13vh,164px) var(--inset);position:relative;isolation:isolate}
+.folio{width:min(67vw,1100px);position:relative;text-shadow:0 2px 8px #020308,0 0 18px #03040a99}
+.folio:before{content:"";position:absolute;inset:-9% -12%;pointer-events:none;z-index:-1;background:radial-gradient(ellipse closest-side,#010307aa 0%,#0103077a 60%,transparent 100%)}
+.chapter h2{font-size:clamp(19px,1.54vw,31px);font-weight:450;letter-spacing:-.025em;color:var(--rim);margin:0 0 1.2em}
+.chapter h3,.statement,.invitation{font-weight:400;letter-spacing:-.052em;line-height:1.08;text-wrap:balance}
+.chapter h3{font-size:clamp(26px,2.55vw,46px)}
+.chapter p:not(.statement,.invitation){font-size:clamp(16px,1.18vw,22px);line-height:1.52;letter-spacing:-.012em;color:#dadbde}
+.chapter h3 a,.elsewhere a{display:inline-flex;align-items:center;column-gap:.36em}
+.chapter h3 svg,.elsewhere a svg{width:.56em!important;stroke-width:1.8!important;color:var(--rim);transition:transform .25s}
+.chapter a:hover,.chapter summary:hover{color:var(--rim)}
+.chapter h3 a:hover svg,.elsewhere a:hover svg{transform:translate(3px,-3px)}
+article{display:grid;grid-template-columns:39% 1fr;align-items:start;gap:2.6%;padding:clamp(21px,3.3vh,42px) 0}
+article+article{border-top:1px solid #ced4e236}
+.mars{align-items:center;padding:0 0 clamp(32px,5.8vh,69px)}
+.mars h3{font-size:clamp(66px,7.5vw,148px);letter-spacing:-.069em}
+.mars h3 a{column-gap:.2em}
+.mars h3 svg{width:.4em!important}
+.mars p{font-size:clamp(18px,1.45vw,26px)!important;line-height:1.44!important}
+.chapter p.metric{font-size:clamp(15px,1.05vw,19px);color:#c2c5ce;margin:.6em 0 0}
+.metric strong{font-weight:500;color:#fff}
+.metric a,.fineprint p a{color:#ffe1c5;text-decoration:underline;text-underline-offset:4px}
+.statement{font-size:clamp(41px,4.35vw,85px);max-width:16em}
+.chapter p.bio{font-size:clamp(19px,1.58vw,28px);line-height:1.47;max-width:35em;margin:1.38em 0 0;letter-spacing:-.025em}
+.record{display:grid;grid-template-columns:1fr 1fr;gap:5%;margin-top:clamp(48px,7vh,108px)}
+.record h3{font-size:clamp(21px,1.76vw,32px);letter-spacing:-.03em;margin:0 0 .57em}
+.invitation{font-size:clamp(64px,7.3vw,146px);line-height:1.01}
+.elsewhere,.fineprint{display:flex;align-items:center;column-gap:2em;row-gap:14px;flex-wrap:wrap}
+.elsewhere{font-size:clamp(24px,2.05vw,40px);letter-spacing:-.032em;margin-top:1.36em}
+.fineprint{font-size:15px;color:#c1c4cb;margin:clamp(78px,15vh,200px) 0 0}
+.fineprint summary{cursor:pointer;min-height:40px;line-height:40px}
+.fineprint details[open]{flex-basis:100%}
+.fineprint details p{max-width:34em;font-size:15px!important}
+.tour article+article{border-color:transparent}
+.record>div,.fineprint span,.fineprint a,.fineprint summary{filter:drop-shadow(0 2px 3px #010307) drop-shadow(0 1px 5px #03060b)}
+.chapter :is(p,h3,.fineprint){text-shadow:0 2px 4px #010205,0 0 11px #020307,0 0 27px #000b}
+@media(max-width:740px){body.fallback .cosmos{background-image:url('poster-phone.webp')}}
+@media(prefers-reduced-motion:reduce){.chapter a:hover svg{transform:none}}
+.tour [data-set]{will-change:clip-path}
+.fallback .cosmos{background:#030407 url('poster.webp') center/cover no-repeat}
+.fallback .cosmos>*{display:none}
+@media(max-width:940px){
+ .folio{width:76vw}
+ article{grid-template-columns:40% 1fr}
+ .chapter p:not(.statement,.invitation){text-shadow:0 1px 4px #000,0 0 10px #05070f,0 0 20px #04050f}
+}
+@media(max-width:740px){
+ .chapter{padding:86px var(--inset)}
+ .folio{width:100%}
+ .folio:before{inset:-5% -5%;background:radial-gradient(ellipse,#0103077d,#01030755 58%,transparent 74%)}
+ .chapter h2{font-size:18px;margin-bottom:1.25em}
+ article,.record{display:block}
+ article{padding:28px 0}
+ article h3{margin-bottom:.47em;font-size:clamp(32px,7.6vw,44px)!important}
+ .mars{padding:0 0 30px}
+ .mars h3{font-size:clamp(62px,14vw,88px)!important;margin-bottom:.22em}
+ .statement{font-size:clamp(34px,8.6vw,54px);line-height:1.13}
+ .chapter p.bio{font-size:18px}
+ .chapter:has(.record) .record{max-width:93%}
+ .record{margin-top:38px}
+ .record>div+div{margin-top:28px}
+ .invitation{font-size:clamp(42px,13vw,82px)}
+ .fineprint{gap:12px 18px;align-items:baseline;font-size:14px}
+ .fineprint span{flex-basis:100%}
+ #replay{filter:drop-shadow(1px 2px 4px #000)}
+}
+@media(min-width:741px) and (max-height:750px){.chapter{padding-block:88px} article{padding-block:17px}}
+
+/* Room for the orbital view in the regular document. The guided opening
+   keeps its original staging. No chapter is pinned or given a scroll trap. */
+.rendered header nav,.rendered header .brand{isolation:isolate;position:relative}
+.rendered header nav::before,.rendered header .brand::before{
+  content:"";position:absolute;inset:-21px -94px -21px -44px;z-index:-1;pointer-events:none;
+  background:#03050add;backdrop-filter:blur(6px);
+  mask-image:radial-gradient(ellipse,#000 41%,transparent 72%)
+}
+.rendered header .brand::before{inset:-22px}
+@media(min-width:1161px){
+  html:not(.tour) .rendered #work .folio,html:not(.tour) .rendered #about .folio{width:min(64vw,1100px)}
+}
+@media(min-width:741px) and (max-width:1160px){
+  html:not(.tour) .rendered #work .folio,html:not(.tour) .rendered #about .folio{width:61vw}
+  html:not(.tour) .rendered #work article{grid-template-columns:42% 1fr}
+  html:not(.tour) .rendered #contact .folio{width:58vw}
+  html:not(.tour) .rendered #contact .invitation{font-size:7.3vw}
+}
+@media(max-width:740px) and (orientation:portrait){
+  html:not(.tour) .rendered #work{padding-top:max(92px,12svh)}
+  html:not(.tour) .rendered #about{padding-top:max(175px,25svh,calc(85px + 32vw))}
+  html:not(.tour) .rendered #contact{padding-top:max(250px,43svh);padding-bottom:6svh}
+  html:not(.tour) .rendered #contact .fineprint{margin-top:9svh}
+}
