@@ -4,7 +4,7 @@
 
 ![The lunar horizon, Earth and Yashwanth H M](public/earthrise.jpg)
 
-I build AI agents that work across browser tabs and tools that search documents by voice. [View my résumé](https://yashwanth-hm.vercel.app/Yashwanth-HM-Resume.pdf).
+I’m a software developer focused on AI. I built Mars to automate browser tasks and Contextline to search documents by voice. [View my résumé](https://yashwanth-hm.vercel.app/Yashwanth-HM-Resume.pdf).
 
 ## Project previews
 
