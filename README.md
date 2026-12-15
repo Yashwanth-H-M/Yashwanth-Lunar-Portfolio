@@ -4,7 +4,9 @@
 
 ![The lunar horizon, Earth and Yashwanth H M](public/earthrise.jpg)
 
-I’m a software developer building AI tools that handle repetitive tasks and show their work. [View my résumé](https://yashwanth-hm.vercel.app/Yashwanth-HM-Resume.pdf).
+I build AI agents that turn open tabs into answers you can verify. [See Mars in action](https://yashwanth-hm.vercel.app/#work). [View my résumé](https://yashwanth-hm.vercel.app/Yashwanth-HM-Resume.pdf) · [GitHub](https://github.com/Yashwanth-H-M)
+
+Open to internships and collaborations. Ready to relocate worldwide.
 
 ## Project previews
 

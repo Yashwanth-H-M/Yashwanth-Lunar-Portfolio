@@ -40,6 +40,8 @@
     });
   });
   select(0);
+  // The main link always brings the featured demo back, even after a different preview.
+  q('.hero-actions .cta').addEventListener('click',()=>select(0));
   // One video serves the inline preview and the expanded player. Keep it
   // unloaded until Mars is visible or the visitor explicitly requests it.
   const cinema=q('#cinema'),watch=q('#watch-mars'),film=q('#mars-film');
