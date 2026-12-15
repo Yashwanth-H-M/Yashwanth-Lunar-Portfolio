@@ -4,13 +4,13 @@
 
 ![The lunar horizon, Earth and Yashwanth H M](public/earthrise.jpg)
 
-I’m a software developer focused on AI. I built Mars to automate browser tasks and Contextline to search documents by voice. [View my résumé](https://yashwanth-hm.vercel.app/Yashwanth-HM-Resume.pdf).
+I’m a software developer building AI tools that handle repetitive tasks and show their work. [View my résumé](https://yashwanth-hm.vercel.app/Yashwanth-HM-Resume.pdf).
 
 ## Project previews
 
 Hover, tap or focus any title to select a project. The arrow keys move between titles.
 
-- [Mars](https://github.com/Yashwanth-H-M/Mars-Fully-Agentic-Browser) compares rotation times from two NASA pages. [Watch the 20-second browser recording](https://yashwanth-hm.vercel.app/mars-comparison.mp4). The clip preserves the actions and answer with idle waits shortened. A separate still shows a sample prompt.
+- [Mars](https://github.com/Yashwanth-H-M/Mars-Fully-Agentic-Browser) compares rotation times from two NASA pages. [Watch the 20-second browser recording](https://yashwanth-hm.vercel.app/mars-comparison.mp4). The silent preview starts when it comes into view and pauses when it leaves. With reduced motion or data saving enabled, select Watch Mars to play. The clip preserves the actions and answer with idle waits shortened. A separate still shows a sample prompt.
 - [Contextline](https://github.com/Yashwanth-H-M/Contextline-Multilingual-Voice-RAG) includes a small keyword search over [three test passages](https://github.com/Yashwanth-H-M/Contextline-Multilingual-Voice-RAG/blob/main/tests/fixtures/mini_msmarco_xi.jsonl). Voice input requires browser support and permission. The browser’s speech service may process audio remotely. The portfolio receives no audio. The published retrieval benchmark measures the separate full project.
 - [Canopy CRM](https://github.com/Yashwanth-H-M/Canopy-CRM) shows the dashboard rendered with Green Valley Nursery demo records. I worked on the frontend in a team of four, contributing to the dashboard and client-side request deduplication.
 - [Sevapali](https://github.com/Yashwanth-H-M/sevapali) walks through the actual booking interface with local example data. The token is illustrative. No appointment is sent.

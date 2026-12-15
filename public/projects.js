@@ -40,20 +40,89 @@
     });
   });
   select(0);
+  // One video serves the inline preview and the expanded player. Keep it
+  // unloaded until Mars is visible or the visitor explicitly requests it.
   const cinema=q('#cinema'),watch=q('#watch-mars'),film=q('#mars-film');
+  const toggle=q('#mars-toggle'),caption=watch.querySelector('b');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  const connection=navigator.connection;
+  let onscreen=false, userPaused=false;
+  function indicate(){
+    const preview=film.parentElement===watch;
+    const playing=preview&&!film.paused;
+    toggle.hidden=!preview||!film.classList.contains('started');
+    toggle.textContent=playing?'Pause':'Resume';
+    toggle.setAttribute('aria-label',toggle.textContent+' Mars preview');
+    caption.textContent=toggle.hidden?'Watch Mars':'Watch from start';
+  }
+  function prepare(){
+    film.muted=true;
+    film.playsInline=true;
+    if(!film.hasAttribute('src')||film.error)film.src=watch.href;
+  }
+  function inline(){
+    film.controls=false;
+    film.loop=true;
+    film.setAttribute('aria-hidden','true');
+    if(film.parentElement!==watch)watch.querySelector('span').before(film);
+    prepare();
+    film.play().catch(indicate);
+  }
+  function syncPreview(){
+    if(cinema.open){
+      if(document.hidden)film.pause();
+      return;
+    }
+    if(film.parentElement===cinema&&film.hasAttribute('src'))return;
+    const canPlay=onscreen&&index===0&&!document.hidden&&!userPaused&&
+      !document.documentElement.classList.contains('tour')&&!q('dialog[open]')&&
+      !reduce.matches&&!connection?.saveData&&film.canPlayType('video/mp4');
+    if(!canPlay){film.pause();return}
+    if(film.paused)inline();
+  }
+  film.addEventListener('playing',()=>{film.classList.add('started');indicate()});
+  film.addEventListener('pause',indicate);
+  film.addEventListener('error',()=>{film.classList.remove('started');indicate()});
+  if('IntersectionObserver' in window){
+    const observer=new IntersectionObserver(([entry])=>{
+      onscreen=entry.isIntersecting&&entry.intersectionRatio>=.5;
+      syncPreview();
+    },{threshold:[0,.5]});
+    observer.observe(watch);
+    document.addEventListener('visibilitychange',syncPreview);
+    window.addEventListener('projectchange',syncPreview);
+    window.addEventListener('pageshow',syncPreview);
+    reduce.addEventListener?.('change',syncPreview);
+    connection?.addEventListener?.('change',syncPreview);
+    new MutationObserver(syncPreview).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+  }
+  toggle.onclick=()=>{
+    userPaused=!film.paused;
+    if(userPaused)film.pause();
+    else inline();
+  };
   watch.addEventListener('click',e=>{
     if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||!cinema.showModal||!film.canPlayType('video/mp4'))return;
     e.preventDefault();
+    film.pause();
+    q('#mars-summary').before(film);
+    film.removeAttribute('aria-hidden');
+    film.loop=false;
+    film.controls=true;
     cinema.showModal();
-    film.src=watch.href;
-    film.play().catch(()=>{}); // Native controls remain available if playback requires another gesture.
+    prepare();
+    film.currentTime=0;
+    film.play().catch(()=>{}); // The native play control remains available.
   });
   q('#close-cinema').onclick=()=>cinema.close();
   cinema.onclick=e=>{if(e.target===cinema)cinema.close()};
   cinema.onclose=()=>{
     film.pause();
+    userPaused=true;
+    film.classList.remove('started');
     film.removeAttribute('src');
     film.load();
+    indicate();
   };
   const viewer=q('#viewer'),big=viewer.querySelector('img');
   all('.magnify').forEach(b=>b.onclick=()=>{

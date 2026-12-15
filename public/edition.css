@@ -40,6 +40,15 @@
 .exhibit{width:100%;position:relative;display:grid;place-items:center}
 .magnify{cursor:zoom-in;position:relative;max-width:100%;display:block;line-height:0;filter:drop-shadow(0 16px 36px #0008);border-radius:9px}
 .magnify img{display:block;object-fit:contain;height:auto;width:auto;max-width:100%;max-height:min(61svh,690px);border-radius:inherit;box-shadow:0 0 0 1px #cbd7e53d}
+.screening{width:100%;position:relative}
+#watch-mars{filter:none}
+#watch-mars b{font-weight:400}
+#watch-mars #mars-film{position:absolute;inset:0;width:100%;height:100%;max-height:none;opacity:0;pointer-events:none}
+#watch-mars #mars-film.started{opacity:1}
+#mars-toggle{position:absolute;bottom:max(0px,calc(4% - 8px));right:2%;min-height:44px;min-width:66px;color:#fff;font-size:14px;text-shadow:0 1px 4px #010206}
+#mars-toggle:hover,#mars-toggle:focus-visible{color:var(--rim)}
+#mars-toggle:focus-visible{outline-offset:-4px}
+@media(max-width:420px){.screening #watch-mars span{gap:6px;font-size:15px}#mars-toggle{font-size:13px}}
 .watch{display:block;position:relative;width:100%;overflow:hidden;border-radius:8px;box-shadow:0 0 0 1px #cbd7e53d}
 .watch img{display:block;width:100%;height:auto}
 #watch-mars span{position:absolute;bottom:0;left:0;right:0;display:flex;align-items:center;gap:10px;padding:46px 4% 4%;font-size:clamp(16px,1.4vw,22px);letter-spacing:-.02em;color:#fff;background:linear-gradient(transparent,#010307e8)}

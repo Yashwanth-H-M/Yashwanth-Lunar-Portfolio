@@ -49,7 +49,7 @@ for(const name of ['pointerdown','touchstart','keydown','wheel','scroll'])addEve
 <section class="hero" id="home" aria-label="Introduction">
 <div class="lead">
 <h1 aria-label="Yashwanth H M"><span>Yashwanth H M</span></h1>
-<p class="mission">I’m a software developer focused on AI. I built Mars to automate browser tasks and Contextline to search documents by voice.</p>
+<p class="mission">I’m a software developer building AI tools that handle repetitive tasks and show their work.</p>
 <div class="hero-actions"><a class="cta" href="#work">Explore my work <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg></a><a class="resume" target="_blank" rel="noopener" href="Yashwanth-HM-Resume.pdf">View résumé <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg></a></div>
 </div>
 <div class="replays"><button id="replay"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M5 10a9 9 0 1 1 1 9M5 4v6h6"/></svg>Replay intro</button><button id="film">Full tour <span>13s</span></button></div>
@@ -64,10 +64,13 @@ for(const name of ['pointerdown','touchstart','keydown','wheel','scroll'])addEve
  
  <a class="source" href="https://github.com/Yashwanth-H-M/Mars-Fully-Agentic-Browser">Mars on GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg></a></div>
  <figure class="scene">
-  <a class="watch" id="watch-mars" href="mars-comparison.mp4" aria-haspopup="dialog" aria-label="Play the Mars browser recording, 20 seconds">
+  <div class="screening">
+  <a class="watch" id="watch-mars" href="mars-comparison.mp4" aria-haspopup="dialog" aria-label="Open the 20-second Mars recording and play from the start">
    <img src="mars-comparison.webp" width="1216" height="722" loading="lazy" decoding="async" alt="Mars beside NASA’s Earth page, ready to compare the planets">
-   <span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1 15 8 3 15Z"/></svg>Watch Mars <small>0:20</small></span>
+   <span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1 15 8 3 15Z"/></svg><b>Watch Mars</b> <small>0:20</small></span>
   </a>
+  <button type="button" id="mars-toggle" aria-controls="mars-film" hidden>Pause</button>
+  </div>
   <figcaption>Browser recording · Waits shortened<br><a href="mars.webp" target="_blank" rel="noopener">Still with a sample prompt ↗</a></figcaption>
  </figure>
 </div>
@@ -142,9 +145,9 @@ for(const name of ['pointerdown','touchstart','keydown','wheel','scroll'])addEve
 <section id="about" class="chapter" aria-labelledby="about-heading">
   <div class="folio">
     <h2 id="about-heading" data-set="7.68 8.03">About me</h2>
-    <p class="statement" data-set="7.79 8.35">I’m Yashwanth. I build tools I wish I had.</p>
-    <div data-set="7.94 8.52"><p class="bio">I care about how software feels as much as how it works. I got tired of switching tabs to compare pages, so I started building Mars to do it for me.</p>
-    <p class="bio">I’m the kind of person who checks the source. That’s why I built Contextline to show the passage behind each answer.</p></div>
+    <p class="statement" data-set="7.79 8.35">I’m Yashwanth. I like to test my assumptions.</p>
+    <div data-set="7.94 8.52"><p class="bio">I work in React and TypeScript on the frontend and use Python to experiment with search.</p>
+    <p class="bio">When I compare search models, I check Hindi, Kannada and Telugu separately. A good average can hide the questions a model misses in one language.</p></div>
     <div class="record">
       <div data-set="8.12 8.59"><h3>Working with a team</h3>
       <p>I built React components and connected them to REST APIs during a two-month software engineering internship at YugaYatra Retail.</p></div>

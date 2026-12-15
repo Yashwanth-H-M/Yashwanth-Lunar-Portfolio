@@ -147,6 +147,7 @@ window.makeOrrery = async function makeOrrery(node) {
   const names=['selenite','maria','basalt','veins','clouds','terra'];
   const source=async name=>{
     const img=new Image();
+    if(name!=='first-pass')img.fetchPriority='low';
     img.decoding='async';img.src=name+'.webp';await img.decode();
     return img;
   };
@@ -170,13 +171,15 @@ window.makeOrrery = async function makeOrrery(node) {
     addEventListener('scroll',postpone,{passive:true});
     addEventListener('wheel',postpone,{passive:true});
     addEventListener('pointerdown',postpone,{passive:true});
+    const demo=document.getElementById('mars-film');
     const settle=async()=>{
       if(frameCapture)return;
       do{
         await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)));
         await new Promise(done=>window.requestIdleCallback?
           requestIdleCallback(done,{timeout:380}):setTimeout(done,30));
-       }while(document.documentElement.classList.contains('tour')||document.hidden||performance.now()<quietAt);
+       }while(document.documentElement.classList.contains('tour')||document.hidden||performance.now()<quietAt||
+          (demo?.networkState===2&&!demo.paused&&demo.readyState<3));
     };
     const replace=(i,image)=>{
       const next=texture(image),old=maps[i];maps[i]=next;gl.deleteTexture(old);
