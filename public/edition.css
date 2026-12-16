@@ -234,3 +234,33 @@ html:not(.tour) #contact .folio>:is(p,h2,.reach,.fineprint){width:fit-content;ma
 #contact :is(a,button,summary){cursor:pointer}
 @media(min-width:901px){.rendered #contact .fineprint{gap:0 22px}}
 @media(max-width:740px){html:not(.tour) .rendered #contact .fineprint{row-gap:0;margin-top:2.5svh}#contact .fineprint>span{flex-basis:auto}#turns{gap:16px}}
+
+/* Portfolio polish. The inline recording crops the actual video to the
+   Mars panel; the dialog always shows the untouched, full-frame recording. */
+.hero .mission{max-width:34em;margin-bottom:clamp(20px,3.3vh,44px)}
+.mission-detail{display:block;margin-top:.55em;color:#cbced4;font-size:.65em;letter-spacing:-.013em;line-height:1.42}
+.mars-frame{position:relative;overflow:hidden;aspect-ratio:1;background:#0b111d}
+#watch-mars .mars-frame #mars-film{inset:auto;left:-269.2308%;top:-19.2308%;width:369.2308%;height:219.2308%;aspect-ratio:auto;object-fit:fill}
+#watch-mars .mars-watch-label{position:static;min-height:48px;box-sizing:border-box;padding:11px 84px 11px 15px;font-size:clamp(14px,1.3vw,18px);background:#0c121d;border-top:1px solid #cbd7e52b}
+#mars-toggle{bottom:2px;right:5px}
+#sample0 .scene{max-width:clamp(310px,43vw,570px);justify-self:center;width:100%}
+.mars-beats{width:100%;list-style:none;margin:12px 0 0;padding:0;display:grid;gap:4px;letter-spacing:-.01em}
+.mars-beats li{display:flex;align-items:baseline;gap:9px;font-size:clamp(13px,1.06vw,16px);line-height:1.45;color:#edf0f5}
+.mars-beats li span{color:var(--rim);font-size:.84em;font-variant-numeric:tabular-nums}
+.mars-beats strong{font-weight:650;white-space:nowrap}
+#sample0 .scene figcaption{text-align:left;align-self:stretch;margin-top:7px}
+#sample0 figcaption a{margin-left:0}
+.about-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(132px,26%);gap:clamp(24px,5vw,82px);align-items:start}
+.about-portrait{margin:clamp(12px,3.5vh,45px) 0 0;max-width:260px;width:100%;padding:7px;border:1px solid #edc4a364;background:#110d12c9;box-shadow:0 14px 48px #0007}
+.about-portrait img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;filter:grayscale(.72) sepia(.22) brightness(.90) contrast(1.04)}
+.tour .about-layout{grid-template-columns:1fr}
+.tour .about-portrait{display:none}
+@media(max-width:900px){#sample0 .scene{max-width:550px}}
+@media(max-width:740px){
+ .hero .mission{margin-bottom:21px;max-width:31ch}
+ .mission-detail{font-size:.76em;margin-top:.6em}
+ .about-layout{grid-template-columns:1fr;gap:24px}
+ .about-portrait{width:clamp(124px,39vw,180px);margin:0}
+ .tour .mission-detail{display:none}
+}
+@media(max-width:360px){.mars-beats li{flex-wrap:wrap;column-gap:7px;row-gap:0}}

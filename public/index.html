@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#030408">
-<meta name="description" content="I’m Yashwanth H M. I build AI agents for the browser. Watch Mars compare NASA’s data across two pages. I’m open to internships and ready to relocate worldwide.">
-<title>Yashwanth H M — AI products & agents</title>
+<meta name="description" content="Yashwanth H M designs and builds AI tools and full-stack products, from browser automation and multilingual search to tools for teams. Open to internships worldwide.">
+<title>Yashwanth H M — AI &amp; full-stack engineering</title>
 <meta name="author" content="Yashwanth H M">
 <link rel="canonical" href="https://yashwanth-hm.vercel.app/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Yashwanth H M — AI products &amp; agents">
-<meta property="og:description" content="Watch Mars, the browser agent I built, compare two NASA pages in a 20-second recording.">
+<meta property="og:title" content="Yashwanth H M — AI &amp; full-stack engineering">
+<meta property="og:description" content="Browser agents, multilingual search, and full-stack software. Explore what Yashwanth H M builds and how he works.">
 <meta property="og:url" content="https://yashwanth-hm.vercel.app/">
 <meta property="og:image" content="https://yashwanth-hm.vercel.app/earthrise.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Yashwanth H M above a lunar crater with Earth rising in the distance.">
+<meta property="og:image:alt" content="Earth rising above a lunar crater.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="first-pass.webp" as="image" fetchpriority="high">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%23030408'/%3E%3Cpath fill='%23f7f3eb' d='M5 8L19 25L16 36L35 5L20 19Z'/%3E%3C/svg%3E">
@@ -49,9 +49,9 @@ for(const name of ['pointerdown','touchstart','keydown','wheel','scroll'])addEve
 <section class="hero" id="home" aria-label="Introduction">
 <div class="lead">
 <h1 aria-label="Yashwanth H M"><span>Yashwanth H M</span></h1>
-<p class="mission">I build AI agents that turn open tabs into answers you can verify.</p>
+<p class="mission">I design and build AI tools and full-stack products.<span class="mission-detail">Browser automation, multilingual search, and tools that help teams get work done.</span></p>
 <div class="hero-actions">
- <a class="cta" href="#work">See Mars in action <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg></a>
+ <a class="cta" href="#work">Explore my work <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg></a>
  <div class="hero-links">
   <a class="resume" target="_blank" rel="noopener" href="Yashwanth-HM-Resume.pdf">View résumé <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg></a>
   <a class="github" target="_blank" rel="noopener" href="https://github.com/Yashwanth-H-M">GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg></a>
@@ -73,13 +73,18 @@ for(const name of ['pointerdown','touchstart','keydown','wheel','scroll'])addEve
  <a class="source" href="https://github.com/Yashwanth-H-M/Mars-Fully-Agentic-Browser">Mars on GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg></a></div>
  <figure class="scene">
   <div class="screening">
-  <a class="watch" id="watch-mars" href="mars-comparison.mp4" aria-haspopup="dialog" aria-label="Open the 20-second Mars recording and play from the start">
-   <img src="mars-comparison.webp" width="1216" height="722" loading="lazy" decoding="async" alt="Mars beside NASA’s Earth page, ready to compare the planets">
-   <span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1 15 8 3 15Z"/></svg><b>Watch Mars</b> <small>0:20</small></span>
+  <a class="watch" id="watch-mars" href="mars-comparison.mp4" aria-haspopup="dialog" aria-label="Open the full 20-second Mars browser recording">
+   <div class="mars-frame"><img src="mars-focus.webp" width="520" height="520" loading="lazy" decoding="async" alt="A close-up of the Mars side panel with the comparison prompt and answer"></div>
+   <span class="mars-watch-label"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1 15 8 3 15Z"/></svg><b>Watch full demo</b> <small>0:20</small></span>
   </a>
   <button type="button" id="mars-toggle" aria-controls="mars-film" hidden>Pause</button>
   </div>
-  <figcaption>Browser recording · Waits shortened<br><a href="mars.webp" target="_blank" rel="noopener">Still with a sample prompt ↗</a></figcaption>
+  <ol class="mars-beats" aria-label="What happens in the recording">
+   <li><span>01</span> Read NASA’s Earth page</li>
+   <li><span>02</span> Open the Mars rotation section</li>
+   <li><span>03</span> Report the difference: <strong>42 minutes</strong></li>
+  </ol>
+  <figcaption>Cropped preview of the real browser recording. Waits shortened. <a href="mars-comparison.mp4" target="_blank" rel="noopener">Open original ↗</a></figcaption>
  </figure>
 </div>
 </article>
@@ -153,9 +158,18 @@ for(const name of ['pointerdown','touchstart','keydown','wheel','scroll'])addEve
 <section id="about" class="chapter" aria-labelledby="about-heading">
   <div class="folio">
     <h2 id="about-heading" data-set="7.68 8.03">About me</h2>
-    <p class="statement" data-set="7.79 8.35">I’m Yashwanth. Mars started with two tabs.</p>
-    <div data-set="7.94 8.52"><p class="bio">I kept jumping between pages to compare a few details. I wanted to give that job to my browser and still be able to check its work.</p>
-    <p class="bio">That’s why I put Mars in a side panel. When I asked it a question about its namesake, I could follow it to NASA’s rotation data and check the math right there.</p></div>
+    <div class="about-layout">
+      <div class="about-story">
+        <p class="statement" data-set="7.79 8.35">I’m Yashwanth. I like making complicated work easier.</p>
+        <div data-set="7.94 8.52">
+          <p class="bio">I’m drawn to the little tasks people repeat without thinking: switching tabs to check a fact, searching across languages, or chasing an order update. I like designing the interface as much as figuring out what has to happen behind it.</p>
+          <p class="bio">When I build, I want people to see what the software did and know what to do next. That matters whether it’s an AI agent or a tool a team uses every day.</p>
+        </div>
+      </div>
+      <figure class="about-portrait" data-set="7.86 8.40">
+        <img src="yashwanth-portrait.webp" width="390" height="390" alt="Portrait of Yashwanth H M" loading="lazy" decoding="async">
+      </figure>
+    </div>
     <div class="record">
       <div data-set="8.12 8.59"><h3>How I work</h3>
       <p>I use React and TypeScript for interfaces and Python for search. At YugaYatra Retail, I connected React components to REST APIs during my two-month internship.</p></div>
